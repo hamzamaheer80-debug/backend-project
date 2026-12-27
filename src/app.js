@@ -1,11 +1,21 @@
 const express = require('express');
 const cookieParser = require("cookie-parser");
+const connectToDB = require("./config/db");
 
 
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(async (req, res, next) => {
+    try {
+        await connectToDB()
+        next()
+    } catch (error) {
+        console.error("Database connection failed:", error)
+        res.status(503).json({ message: "Database unavailable" })
+    }
+});
 
 // routes required
 

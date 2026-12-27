@@ -12,32 +12,43 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// Verify the connection configuration
-transporter.verify((error, success) => {
-  if (error) {
-    console.error('Error connecting to email server:', error);
-  } else {
-    console.log('Email server is ready to send messages');
-  }
-});
+let verificationPromise;
 
+async function verifyEmailTransporter() {
+  if (!process.env.EMAIL_USER || !process.env.CLIENT_ID ||
+      !process.env.CLIENT_SECRET || !process.env.REFRESH_TOKEN) {
+    throw new Error("Email OAuth environment variables are required")
+  }
+
+  if (!verificationPromise) {
+    verificationPromise = transporter.verify()
+      .then(() => {
+        console.log('Email server is ready to send messages');
+        return true;
+      })
+      .catch((error) => {
+        verificationPromise = undefined;
+        throw error;
+      });
+  }
+
+  return verificationPromise;
+}
 
 // Function to send email
 const sendEmail = async (to, subject, text, html) => {
-  try {
-    const info = await transporter.sendMail({
-      from: `"BACKEND" <${process.env.EMAIL_USER}>`, // sender address
-      to, // list of receivers
-      subject, // Subject line
-      text, // plain text body
-      html, // html body
-    });
+  await verifyEmailTransporter();
 
-    console.log('Message sent: %s', info.messageId);
-    console.log('Preview URL: %s', nodemailer.getTestMessageUrl(info));
-  } catch (error) {
-    console.error('Error sending email:', error);
-  }
+  const info = await transporter.sendMail({
+    from: `"BACKEND" <${process.env.EMAIL_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
+
+  console.log('Message sent: %s', info.messageId);
+  return info;
 };
 
 
@@ -68,6 +79,7 @@ async function sendTransactionfaliureEmail(userEmail, name, amount, toAccount) {
 
 
 module.exports = {
+    verifyEmailTransporter,
     sendRegisterationEmail,
     sendTransactionEmail,
     sendTransactionfaliureEmail

@@ -28,16 +28,23 @@ async function userRegisterController(req, res) {
     const token = jwt.sign({userId:user._id}, process.env.JWT_SECRET, {expiresIn: "5d" })
     res.cookie("token", token)
 
+    let emailSent = true
+    try {
+        await emailService.sendRegisterationEmail(user.email, user.name)
+    } catch (error) {
+        emailSent = false
+        console.error("User registered, but welcome email failed:", error)
+    }
+
     res.status(201).json({
         user:{
             _id: user._id,
             email: user.email,
             name: user.name
         },
-        token
+        token,
+        emailSent
     })
-
-    await emailService.sendRegisterationEmail(user.email, user.name)
 }
 
 //user login controller 

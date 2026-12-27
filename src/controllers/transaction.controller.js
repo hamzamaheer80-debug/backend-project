@@ -193,12 +193,18 @@ async function createTransaction(req, res) {
     }
     
     //* 10. send email notification
-
-    await emailService.sendTransactionEmail(req.user.email, req.user.name, amount, toAccount)
+    let emailSent = true
+    try {
+        await emailService.sendTransactionEmail(req.user.email, req.user.name, amount, toAccount)
+    } catch (error) {
+        emailSent = false
+        console.error("Transaction completed, but confirmation email failed:", error)
+    }
 
     return res.status(201).json({
         message: "transaction completed successfully",
-        transaction: transaction
+        transaction: transaction,
+        emailSent
     })
 }
 
