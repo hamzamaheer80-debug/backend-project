@@ -171,7 +171,7 @@ The API applies a general limit of 300 requests per minute per IP and a 30-per-m
 
 ## Deploying to Vercel
 
-Vercel detects the Express app exported from `src/index.js`; no custom build command or output directory is needed. Import this project with its root directory set to the repository root.
+`vercel.json` builds `src/index.js` as a Node function and routes all paths to the Express app, including `/` and `/health`. Import this project with its root directory set to the repository root, and do not override it with a different output directory.
 
 Add these variables in the Vercel project settings for every environment you deploy (Production, Preview, and Development):
 
