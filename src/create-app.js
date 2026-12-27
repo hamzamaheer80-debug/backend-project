@@ -7,7 +7,7 @@ export function createApp(dependencies) {
   app.disable("x-powered-by");
   app.use(rateLimit({ max: 300 }));
   app.use(express.json({ limit: "32kb" }));
-  app.get("/health", (req, res) => 
+  app.get("/health", (req, res) =>
     res.json({ status: "OK", uptime: process.uptime() })
 );
 app.get("/", (req, res) => {

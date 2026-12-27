@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { createApp } from "./app.js";
+import { createApp } from "./create-app.js";
 import { adapters } from "./config/adapters.js";
 import { loadEnv } from "./config/env.js";
 

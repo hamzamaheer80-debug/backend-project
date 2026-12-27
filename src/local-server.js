@@ -11,7 +11,7 @@ try {
 const server = app.listen(config.port, () =>
   console.log(`HTTP server listening on port ${config.port}`),
 );
-for (const signal of ["SIGINT", "SIGTERM"])
+for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => {
     server.close(async () => {
       await mongoose.disconnect();
@@ -19,3 +19,4 @@ for (const signal of ["SIGINT", "SIGTERM"])
     });
     setTimeout(() => process.exit(1), 10000).unref();
   });
+}

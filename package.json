@@ -4,8 +4,8 @@
   "description": "project01 for olx clone using nodejs ",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env src/server.js",
-    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/local-server.js",
+    "dev": "node --watch --env-file=.env src/local-server.js",
     "test": "node --test",
     "admin": "node --env-file=.env scripts/promote-admin.js"
   },
